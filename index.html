@@ -266,5 +266,22 @@ document.addEventListener('click',e=>{if(carte&&!carte.contains(e.target)&&!sc.c
 document.getElementById('indice').addEventListener('click',()=>{sc.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>sc.animate([{scale:1},{scale:1.2},{scale:1}],{duration:500,iterations:2}),700)});
 })();
 </script>
+<style>
+.cadre img{cursor:pointer}.cadre .sceau{z-index:5!important}
+#verso{position:absolute;z-index:2;left:0;top:0;width:100%;aspect-ratio:4/5;box-sizing:border-box;border:3px solid var(--encre);border-radius:26px;box-shadow:10px 12px 0 var(--accent);rotate:1.5deg;background:#141414;color:#f4f1ea;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center;cursor:pointer}
+#verso strong{font:800 1.65rem/1.3 Unbounded,sans-serif}
+#verso span{font:600 1rem/1.4 Figtree,sans-serif;padding-top:12px;border-top:1px solid #ffffff33}
+</style>
+<script>
+(()=>{const img=document.querySelector('.cadre img'),cadre=img.parentElement,calme=matchMedia('(prefers-reduced-motion:reduce)');
+const tourne=(e,de)=>{if(!calme.matches)e.animate([{transform:`perspective(900px) rotateY(${de}deg)`},{transform:'perspective(900px) rotateY(0)'}],{duration:450,easing:'ease-out'})};
+const active=(e,f)=>{e.tabIndex=0;e.setAttribute('role','button');e.addEventListener('click',f);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();f()}})};
+const dos=document.createElement('div');dos.id='verso';dos.hidden=true;dos.style.display='none';
+dos.innerHTML='<strong>Faire<br>simple.<br>Faire utile.</strong><span>Le reste peut attendre.</span>';
+dos.setAttribute('aria-label','Faire simple. Faire utile. Le reste peut attendre. Revenir à la photo');
+img.setAttribute('aria-label','Photo de Mickaël Murmann. Retourner');
+function retourne(verso){dos.hidden=!verso;dos.style.display=verso?'':'none';img.style.visibility=verso?'hidden':'';const e=verso?dos:img;tourne(e,verso?90:-90);e.focus({preventScroll:true})}
+active(img,()=>retourne(true));active(dos,()=>retourne(false));cadre.append(dos)})();
+</script>
 </body>
 </html>
