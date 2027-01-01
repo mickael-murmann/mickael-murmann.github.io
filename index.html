@@ -308,5 +308,40 @@ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="cur
 li.append(dos,b);
 li.addEventListener('click',()=>{const lire=!dos.hidden;dos.hidden=lire;b.setAttribute('aria-pressed',lire);anim(li,lire?90:-90)})})})();
 </script>
+<style>
+#plein{position:fixed;inset:0;z-index:80;box-sizing:border-box;display:flex;flex-direction:column;overflow-y:auto;padding:14px 20px 28px;background:#12c9b5;color:#141414;clip-path:circle(0 at calc(100% - 44px) 36px);visibility:hidden;transition:clip-path .5s ease,visibility 0s .5s}
+#plein.ouvre{clip-path:circle(150% at calc(100% - 44px) 36px);visibility:visible;transition:clip-path .5s ease}
+#plein .tete{display:flex;justify-content:space-between;align-items:center;font:800 1rem Unbounded,sans-serif}
+#plein .tete b{color:#fffdf7}
+#plein button{width:46px;height:46px;border:0;border-radius:50%;background:#141414;color:#12c9b5;font:400 1.7rem/1 Figtree,sans-serif;cursor:pointer}
+#plein ul{list-style:none;padding:0;margin:clamp(20px,7vh,56px) 0 24px}
+#plein li a{display:block;color:#141414;text-decoration:none;text-transform:uppercase;font:800 clamp(1.8rem,10.5vw,2.8rem)/1.45 Unbounded,sans-serif;opacity:0;translate:0 24px;transition:opacity .35s,translate .35s}
+#plein.ouvre li a{opacity:1;translate:0 0}
+#plein li:nth-child(2) a{transition-delay:.06s}#plein li:nth-child(3) a{transition-delay:.12s}#plein li:nth-child(4) a{transition-delay:.18s}
+#plein .pied{margin:auto 0 0;font:600 .95rem Figtree,sans-serif}
+html,body{overflow-x:clip}
+.cache{opacity:0;translate:-60px 0}.cache.droite{translate:60px 0}
+.vu{transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1)!important}
+@media(prefers-reduced-motion:reduce){#plein,#plein.ouvre,#plein li a{transition:none}}
+@media print{.cache{opacity:1;translate:none}}
+</style>
+<div id="plein" role="dialog" aria-modal="true" aria-label="Menu"><div class="tete"><span>Mickaël Murmann<b>.</b></span><button type="button" aria-label="Fermer le menu">×</button></div>
+<ul><li><a href="#metier">Métier</a></li><li><a href="#parcours">Parcours</a></li><li><a href="#lab">Projets</a></li><li><a href="#contact">Contact</a></li></ul>
+<p class="pied">CESI Strasbourg · du bac+2 au bac+5</p></div>
+<script>
+(()=>{const P=document.getElementById('plein'),bm=document.getElementById('menu'),X=P.querySelector('button'),root=document.documentElement;
+function ouvre(o){if(o===P.classList.contains('ouvre'))return;P.classList.toggle('ouvre',o);bm.setAttribute('aria-expanded',o);root.style.overflow=o?'hidden':'';
+[...document.body.children].forEach(e=>{if(e!==P)e.inert=o});if(o)setTimeout(()=>X.focus({preventScroll:true}),60);else bm.focus({preventScroll:true})}
+bm.onclick=()=>ouvre(true);X.onclick=()=>ouvre(false);P.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>ouvre(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')ouvre(false)});
+matchMedia('(min-width:961px)').addEventListener('change',e=>{if(e.matches)ouvre(false)});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;
+const C=new Set();document.querySelectorAll('section[id]').forEach(sec=>[...sec.children].forEach(e=>(e.matches('ul,ol,.deux,.trois,.faq')?[...e.children]:[e]).forEach(x=>C.add(x))));
+const reste=new Set(C);
+function montre(e,n){if(!reste.delete(e))return;io.unobserve(e);e.style.transitionDelay=n*90+'ms';e.classList.add('vu');e.classList.remove('cache');setTimeout(()=>{e.classList.remove('vu','droite');e.style.transitionDelay=''},900+n*90)}
+const io=new IntersectionObserver(L=>{let n=0;L.filter(x=>x.isIntersecting).forEach(x=>montre(x.target,n++))},{rootMargin:'0px 0px -10% 0px'});
+[...C].forEach((e,i)=>{e.classList.add('cache');if(i%2)e.classList.add('droite');io.observe(e)});
+addEventListener('scroll',()=>{if(innerHeight+scrollY>=root.scrollHeight-4){let n=0;[...reste].forEach(e=>{const r=e.getBoundingClientRect();if(r.height&&r.top<innerHeight&&r.bottom>0)montre(e,n++)})}},{passive:true})})();
+</script>
 </body>
 </html>
