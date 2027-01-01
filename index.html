@@ -349,13 +349,7 @@ const io=new IntersectionObserver(L=>{let n=0;L.filter(x=>x.isIntersecting).forE
 [...C].forEach((e,i)=>{e.classList.add('cache');if(i%2)e.classList.add('droite');io.observe(e)});
 addEventListener('scroll',()=>{if(innerHeight+scrollY>=root.scrollHeight-4){let n=0;[...reste].forEach(e=>{const r=e.getBoundingClientRect();if(r.height&&r.top<innerHeight&&r.bottom>0)montre(e,n++)})}},{passive:true})})();
 </script>
-<script>
-(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const cadre=document.querySelector('.cadre'),sceau=cadre.querySelector('.sceau'),faces=[cadre.querySelector('img'),document.getElementById('verso')].filter(Boolean);let att=false;
-function maj(){att=false;const r=cadre.getBoundingClientRect(),p=Math.max(-1,Math.min(1,(innerHeight*.5-(r.top+r.height/2))/(innerHeight*.6)));
-faces.forEach(f=>{f.style.rotate=(1.5-p*6)+'deg';f.style.boxShadow=(10-p*22)+'px 12px 0 var(--accent)'});sceau.style.translate=(p*14)+'px '+(-p*24)+'px'}
-const dem=()=>{if(!att){att=true;requestAnimationFrame(maj)}};addEventListener('scroll',dem,{passive:true});addEventListener('resize',dem);maj()})();
-</script>
+
 <style>:root[data-theme=dark] .lb{border:2px solid var(--accent)}</style>
 <style>
 :root .heros,:root .final{text-align:left!important}
@@ -379,5 +373,6 @@ const dem=()=>{if(!att){att=true;requestAnimationFrame(maj)}};addEventListener('
 :root[data-theme=dark] .kb a.bouton.cvpdf{box-shadow:3px 4px 0 #0b7f73!important}
 @media print{.cvpdf{display:none!important}}
 </style>
+<style>.cadre>img,.cadre #verso{rotate:none!important}</style>
 </body>
 </html>
