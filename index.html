@@ -419,5 +419,19 @@ n.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if((r.dataset.theme==='
 new MutationObserver(()=>teinte(cur)).observe(r,{attributes:true,attributeFilter:['data-theme']});
 teinte(cur)})();
 </script>
+<style>
+#haut-page{position:fixed;z-index:40;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:0;padding:0;background:var(--blanc);color:var(--encre);display:grid;place-items:center;cursor:pointer;box-shadow:3px 4px 0 var(--encre);opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s,translate .3s,visibility .3s}
+:root[data-theme=dark] #haut-page{box-shadow:3px 4px 0 var(--a-o)}
+#haut-page.la{opacity:1;visibility:visible;translate:0 0}
+#haut-page svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}#haut-page circle{fill:none;stroke-width:4}#haut-page b{position:relative;font:800 1.15rem Figtree,sans-serif}
+@media print{#haut-page{display:none!important}}
+</style>
+<button id="haut-page" type="button" aria-label="Revenir en haut de la page"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" stroke="currentColor" opacity=".14"/><circle cx="26" cy="26" r="23" style="stroke:var(--accent)" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><b aria-hidden="true">↑</b></button>
+<script>
+(()=>{const r=document.documentElement,b=document.getElementById('haut-page'),arc=b.querySelectorAll('circle')[1];let att=false;
+function maj(){att=false;const p=Math.max(0,Math.min(1,scrollY/Math.max(1,r.scrollHeight-innerHeight)));arc.style.strokeDashoffset=144.5*(1-p);b.classList.toggle('la',scrollY>innerHeight*.5)}
+const dem=()=>{if(!att){att=true;requestAnimationFrame(maj)}};addEventListener('scroll',dem,{passive:true});addEventListener('resize',dem);
+b.onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});document.querySelector('.marque').focus({preventScroll:true})};maj()})();
+</script>
 </body>
 </html>
