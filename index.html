@@ -350,5 +350,6 @@ function maj(){att=false;const r=cadre.getBoundingClientRect(),p=Math.max(-1,Mat
 faces.forEach(f=>{f.style.rotate=(1.5-p*6)+'deg';f.style.boxShadow=(10-p*22)+'px 12px 0 var(--accent)'});sceau.style.translate=(p*14)+'px '+(-p*24)+'px'}
 const dem=()=>{if(!att){att=true;requestAnimationFrame(maj)}};addEventListener('scroll',dem,{passive:true});addEventListener('resize',dem);maj()})();
 </script>
+<style>:root[data-theme=dark] .lb{border:2px solid var(--accent)}</style>
 </body>
 </html>
