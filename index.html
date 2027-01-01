@@ -352,5 +352,12 @@ faces.forEach(f=>{f.style.rotate=(1.5-p*6)+'deg';f.style.boxShadow=(10-p*22)+'px
 const dem=()=>{if(!att){att=true;requestAnimationFrame(maj)}};addEventListener('scroll',dem,{passive:true});addEventListener('resize',dem);maj()})();
 </script>
 <style>:root[data-theme=dark] .lb{border:2px solid var(--accent)}</style>
+<style>
+:root .heros,:root .final{text-align:left!important}
+:root .heros *:not(.sceau):not(.sceau *):not(.cadre *),:root .final *:not(.sceau):not(.sceau *):not(.cadre *){text-align:left!important}
+:root .heros p,:root .heros h1,:root .heros h2,:root .heros h3,:root .heros .duo,:root .heros ul,:root .final p,:root .final h1,:root .final h2,:root .final h3,:root .final .duo,:root .final ul{margin-left:0!important;margin-right:auto!important}
+:root .heros div:has(>.bouton),:root .final div:has(>.bouton){justify-content:flex-start!important;align-items:flex-start!important}
+:root .heros >.bouton,:root .final >.bouton{margin-left:0!important}
+</style>
 </body>
 </html>
