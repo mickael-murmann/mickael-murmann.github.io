@@ -359,5 +359,10 @@ const dem=()=>{if(!att){att=true;requestAnimationFrame(maj)}};addEventListener('
 :root .heros div:has(>.bouton),:root .final div:has(>.bouton){justify-content:flex-start!important;align-items:flex-start!important}
 :root .heros >.bouton,:root .final >.bouton{margin-left:0!important}
 </style>
+<style>
+:root[data-theme=dark] :is(.bloc,.bouton,[role=tab][aria-selected="true"],h1 span,.pas button[aria-pressed=true]){box-shadow:4px 5px 0 #0b7f73!important}
+:root[data-theme=dark] :is(.une,.kb){box-shadow:6px 6px 0 #0b7f73!important;border-color:#0b7f73!important}
+:root[data-theme=dark] .lb a.bouton.bouton.bouton{box-shadow:none!important}
+</style>
 </body>
 </html>
