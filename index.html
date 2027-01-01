@@ -195,6 +195,7 @@ main{overflow-x:clip}
 <style>@media(max-width:700px){#metier .trois{gap:14px!important}#metier .bloc{padding:18px 20px!important;min-height:0!important}#metier .gros{font-size:1.8rem!important;margin:0 0 4px!important;line-height:1.1!important}#metier h3{margin:0 0 4px!important}#metier .bloc p:not(.gros){margin:0!important;line-height:1.45!important}}</style>
 <style>@media(min-width:701px){#metier .trois{gap:18px!important}#metier .bloc{padding:22px 24px!important;min-height:0!important}#metier .gros{font-size:2.1rem!important;margin:0 0 6px!important;line-height:1.1!important}#metier h3{margin:0 0 6px!important}#metier .bloc p:not(.gros){margin:0!important;line-height:1.5!important}}</style>
 <style>.fb .autre{margin-top:12px;padding-top:10px;border-top:1px solid var(--encre)}</style>
+<style>#verso em.acc{font-style:normal;color:var(--accent)}</style>
 </head>
 <body>
 <header class="haut"><div class="large"><a class="marque" href="#accueil">Mickaël Murmann<b>.</b></a>
@@ -279,7 +280,7 @@ document.getElementById('indice').addEventListener('click',()=>{sc.scrollIntoVie
 const tourne=(e,de)=>{if(!calme.matches)e.animate([{transform:`perspective(900px) rotateY(${de}deg)`},{transform:'perspective(900px) rotateY(0)'}],{duration:450,easing:'ease-out'})};
 const active=(e,f)=>{e.tabIndex=0;e.setAttribute('role','button');e.addEventListener('click',f);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();f()}})};
 const dos=document.createElement('div');dos.id='verso';dos.hidden=true;dos.style.display='none';
-dos.innerHTML='<strong>Faire<br>simple.<br>Faire utile.</strong><span>Le reste peut attendre.</span>';
+dos.innerHTML='<strong>Faire<br><em class="acc">simple</em>.<br>Faire <em class="acc">utile</em>.</strong><span>Le reste peut attendre.</span>';
 dos.setAttribute('aria-label','Faire simple. Faire utile. Le reste peut attendre. Revenir à la photo');
 img.setAttribute('aria-label','Photo de Mickaël Murmann. Retourner');
 let occupe=false;
