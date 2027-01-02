@@ -544,5 +544,25 @@ const a=document.createElement('a');a.className='va';a.href='https://micka-games
 a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';['click','keydown'].forEach(t=>a.addEventListener(t,e=>e.stopPropagation()));li.append(a)})})();
 </script>
 <style>#jeux li .va,:root[data-theme=dark] #jeux li .va{box-shadow:none}</style>
+<style>
+#contact .disq .vole{pointer-events:auto;cursor:pointer;outline:none}
+#contact .disq .vole:focus-visible{filter:drop-shadow(0 0 3px #fff)}
+.bulle{position:absolute;z-index:3;white-space:nowrap;pointer-events:none;background:#fff;color:#141414;border:2px solid #141414;border-radius:16px;padding:10px 14px;font:800 .8rem/1.4 Unbounded,sans-serif;text-align:left;opacity:0;visibility:hidden;scale:.6;transform-origin:right;transition:opacity .18s,scale .18s,visibility .18s}
+.bulle.on{opacity:1;visibility:visible;scale:1}
+.bulle::after{content:"";position:absolute;width:12px;height:12px;background:#fff;border:solid #141414;border-width:2px 2px 0 0;top:50%;right:-7px;margin-top:-6px;rotate:45deg}
+@media(max-width:379px){.bulle{white-space:normal;width:124px}}
+@media(prefers-reduced-motion:reduce){.bulle{transition:none;scale:1}}
+@media print{.bulle{display:none}}
+</style>
+<script>
+addEventListener('load',()=>{const d=document.querySelector('#contact .disq');if(!d)return;const c=d.parentElement,v=d.querySelector('.vole'),b=document.createElement('div');
+b.className='bulle';b.textContent="Moi, c\u2019est Floppy !";c.append(b);
+d.removeAttribute('aria-hidden');v.setAttribute('tabindex','0');v.setAttribute('role','img');v.setAttribute('aria-label',"Floppy, la mascotte disquette");
+const on=f=>{if(f){const r=v.getBoundingClientRect(),p=c.getBoundingClientRect();b.style.right=(p.right-r.left+12)+'px';b.style.top=(r.top-p.top+r.height/2-b.offsetHeight/2)+'px'}b.classList.toggle('on',f)};
+v.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&on(true));v.addEventListener('pointerleave',e=>e.pointerType=='mouse'&&on(false));
+v.addEventListener('focus',()=>on(true));v.addEventListener('blur',()=>on(false));
+v.addEventListener('click',e=>{e.stopPropagation();on(true)});
+document.addEventListener('click',()=>on(false));document.addEventListener('keydown',e=>e.key=='Escape'&&on(false))});
+</script>
 </body>
 </html>
