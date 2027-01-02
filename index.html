@@ -516,5 +516,19 @@ addEventListener('scroll',voit,{passive:true})})();
 .pc li:last-child{padding-bottom:0!important}
 </style>
 <style>.pc li::before{top:7.5px}.pc li:not(:last-child)::after{top:25.5px;bottom:-3.5px}</style>
+<style>
+#haut-page{border-radius:14px;border:2px solid var(--encre);overflow:hidden}
+#haut-page>svg,#haut-page>b{display:none}
+#haut-page .aB{position:absolute;inset:0}
+#haut-page .aB i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0)*100%);background:var(--accent)}
+#haut-page .aB b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.3rem;color:var(--encre)}
+#haut-page .aB b+b{color:#141414;clip-path:inset(calc((1 - var(--p,0))*100%) 0 0 0)}
+</style>
+<script>
+(()=>{const r=document.documentElement,h=document.getElementById('haut-page');
+h.insertAdjacentHTML('beforeend','<span class="aB" aria-hidden="true"><i></i><b>↑</b><b>↑</b></span>');
+const maj=()=>h.style.setProperty('--p',Math.max(0,Math.min(1,scrollY/Math.max(1,r.scrollHeight-innerHeight))));
+addEventListener('scroll',maj,{passive:true});addEventListener('resize',maj);maj()})();
+</script>
 </body>
 </html>
