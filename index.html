@@ -490,5 +490,26 @@ document.querySelectorAll('main section, section#contact').forEach(s=>{if(getCom
 (()=>{const n=document.getElementById('nuancier'),rang=document.createElement('div');rang.className='rang';
 n.querySelectorAll('.c').forEach(c=>{const nom=c.lastChild.textContent;c.lastChild.remove();c.setAttribute('aria-label',nom);c.title=nom;rang.append(c)});n.append(rang)})();
 </script>
+<style>
+.cadre{position:relative;isolation:isolate}
+#voile{position:absolute;inset:0;border-radius:26px;z-index:1;pointer-events:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:-webkit-backdrop-filter .7s,backdrop-filter .7s,opacity .2s .55s}
+.net #voile{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);opacity:0}
+#eclat{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:visible;width:100%;height:100%}
+#eclat line{transform-box:view-box;transform-origin:center;stroke:var(--encre);stroke-linecap:round}
+@media print{#voile,#eclat{display:none}}
+</style>
+<script>
+(()=>{const c=document.querySelector('.cadre');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+const img=c.querySelector('img'),voile=document.createElement('div');voile.id='voile';c.append(voile);
+let fait=false;
+function eclat(){const NS='http://www.w3.org/2000/svg',W=c.offsetWidth,H=c.offsetHeight,svg=document.createElementNS(NS,'svg');svg.id='eclat';svg.setAttribute('aria-hidden','true');svg.setAttribute('viewBox','0 0 '+W+' '+H);c.append(svg);
+for(let i=0;i<22;i++){const a=(i+.5)*Math.PI/11,x=Math.cos(a),y=Math.sin(a),r=1/Math.max(Math.abs(x)/(W/2),Math.abs(y)/(H/2))+8,L=i%2?14:24,l=document.createElementNS(NS,'line');
+[['x1',W/2+x*r],['y1',H/2+y*r],['x2',W/2+x*(r+L)],['y2',H/2+y*(r+L)]].forEach(([k,n])=>l.setAttribute(k,n));l.style.strokeWidth=i%2?4:6;if(!(i%3))l.style.stroke='var(--accent)';svg.append(l);
+l.animate([{transform:'scale(.82)',opacity:0},{transform:'scale(1)',opacity:1,offset:.25},{transform:'scale(1.05)',opacity:1,offset:.65},{transform:'scale(1.12)',opacity:0}],{duration:1200,delay:200,easing:'ease-out',fill:'both'})}
+setTimeout(()=>svg.remove(),1600)}
+function joue(){if(fait)return;fait=true;io.disconnect();c.classList.add('net');eclat();img.animate([{scale:'.94'},{scale:'1.04',offset:.6},{scale:'1'}],{duration:600,easing:'ease-out'});setTimeout(()=>voile.remove(),900)}
+const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&e.intersectionRect.height>=Math.min(e.boundingClientRect.height*.6,innerHeight*.5))setTimeout(joue,250)},{threshold:[0,.1,.2,.3,.4,.5,.6]});
+io.observe(c);c.addEventListener('click',joue)})();
+</script>
 </body>
 </html>
