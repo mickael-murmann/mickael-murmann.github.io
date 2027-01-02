@@ -607,5 +607,30 @@ for(let n=0;n<o.w.length;n++){const w=o.w[n],j=n*4;for(let q=0;q<3;q++)p[j+q]=o.
 o.x.putImageData(o.d,0,0);img.src=o.c.toDataURL('image/jpeg',.9)}
 new MutationObserver(peint).observe(r,{attributes:true,attributeFilter:['style']});peint()})();
 </script>
+<style>
+#metier .onglets,#metier .panneau{display:none!important}
+#mi{margin-top:28px;text-align:left;color:var(--encre);min-width:0}
+#mi .piste{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+#mi .piste::-webkit-scrollbar{display:none}
+#mi article{flex:0 0 84%;scroll-snap-align:start;box-sizing:border-box;background:var(--blanc);border:2px solid var(--encre);border-radius:24px;padding:22px}
+#mi .k{display:block;margin-bottom:12px;font:800 .72rem Unbounded,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--a-t)}
+#mi h3{margin:0 0 8px;font:800 1.15rem/1.3 Unbounded,sans-serif}
+#mi p{margin:0;font:400 1rem/1.6 Figtree,sans-serif;color:var(--doux)}
+#mi .nav{display:flex;align-items:center;gap:10px;margin-top:10px}
+#mi .nav button{width:44px;height:44px;border-radius:12px;border:2px solid var(--encre);background:var(--accent);color:#141414;font:700 1.2rem Figtree,sans-serif;cursor:pointer}
+#mi .nav button:disabled{background:var(--blanc);color:var(--encre);opacity:.4;cursor:default}
+#mi .nav span{margin-left:auto;font:800 .8rem Unbounded,sans-serif}
+@media(min-width:900px){#mi article{flex-basis:38%}}
+@media print{#mi .piste{display:block;overflow:visible}#mi article{margin-bottom:10px}#mi .nav{display:none}}
+</style>
+<script>
+(()=>{const m=document.getElementById('metier'),o=m.querySelector('.onglets'),x=document.createElement('div');x.id='mi';
+x.innerHTML='<div class="piste" tabindex="0" role="region" aria-label="Mes missions">'+[...o.querySelectorAll('[role=tab]')].map(b=>{const q=document.getElementById(b.getAttribute('aria-controls'));return '<article><span class="k">'+b.textContent+'</span>'+q.innerHTML+'</article>'}).join('')+'</div><div class="nav"><button type="button" aria-label="Mission précédente">←</button><button type="button" aria-label="Mission suivante">→</button><span aria-live="polite"></span></div>';
+o.before(x);
+const P=x.querySelector('.piste'),c=x.querySelector('.nav span'),[a,b]=x.querySelectorAll('.nav button'),N=P.children.length,pas=()=>P.children[1].offsetLeft-P.children[0].offsetLeft;
+const maj=()=>{const fin=P.scrollLeft>=P.scrollWidth-P.clientWidth-4,n=fin?N:Math.min(N,Math.round(P.scrollLeft/pas())+1),t=n+' / '+N;if(c.textContent!==t)c.textContent=t;a.disabled=P.scrollLeft<4;b.disabled=fin};
+const va=d=>P.scrollBy({left:d*pas(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+a.onclick=()=>va(-1);b.onclick=()=>va(1);P.addEventListener('scroll',maj,{passive:true});addEventListener('resize',maj);addEventListener('load',maj);maj()})();
+</script>
 </body>
 </html>
