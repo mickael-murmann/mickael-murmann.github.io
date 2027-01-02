@@ -530,5 +530,18 @@ h.insertAdjacentHTML('beforeend','<span class="aB" aria-hidden="true"><i></i><b>
 const maj=()=>h.style.setProperty('--p',Math.max(0,Math.min(1,scrollY/Math.max(1,r.scrollHeight-innerHeight))));
 addEventListener('scroll',maj,{passive:true});addEventListener('resize',maj);maj()})();
 </script>
+<style>
+#jeux li .va{position:absolute;z-index:5;right:10px;bottom:8px;width:46px;height:46px;border-radius:13px;border:2px solid var(--encre);background:var(--accent);box-shadow:3px 4px 0 var(--encre);color:#141414;display:none;place-items:center;box-sizing:border-box}
+:root[data-theme=dark] #jeux li .va{box-shadow:3px 4px 0 var(--a-o)}
+#jeux li:has(.dos[hidden]) .va{display:grid}
+#jeux .va svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media print{#jeux li .va{display:none!important}}
+</style>
+<script>
+(()=>{const liens={'Cartes Complices':'cartes-complices','Le jeu des drapeaux':'drapeaux','Quartier Libre':'quartier-libre'};
+document.querySelectorAll('#jeux li.bloc').forEach(li=>{const n=li.querySelector('h3').textContent.trim();if(!liens[n])return;
+const a=document.createElement('a');a.className='va';a.href='https://micka-games.github.io/'+liens[n]+'/';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Ouvrir '+n+' (nouvel onglet)');
+a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';['click','keydown'].forEach(t=>a.addEventListener(t,e=>e.stopPropagation()));li.append(a)})})();
+</script>
 </body>
 </html>
