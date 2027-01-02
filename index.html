@@ -477,5 +477,18 @@ const place=()=>{e.style.left=h.offsetLeft+'px';e.style.width=h.offsetWidth+'px'
 document.querySelectorAll('main section, section#contact').forEach(s=>{if(getComputedStyle(s).position=='static')s.style.position='relative';s.insertAdjacentHTML('afterbegin','<span class="sep" aria-hidden="true"></span>')});
 </script>
 <style>[data-theme=dark] #jeux circle[fill="#dcd8cc"]{opacity:.28}</style>
+<style>
+#nuancier{width:232px;border-radius:24px}
+#nuancier p:first-of-type{display:none}
+#nuancier .mode{padding:4px;gap:4px;border:2px solid var(--encre);border-radius:99px}
+#nuancier .mode button{border:0}
+#nuancier .rang{display:flex;justify-content:space-between}
+#nuancier .c{width:44px;height:44px;padding:0;gap:0;justify-content:center;border-radius:50%}
+#nuancier .c i{width:32px;height:32px}
+</style>
+<script>
+(()=>{const n=document.getElementById('nuancier'),rang=document.createElement('div');rang.className='rang';
+n.querySelectorAll('.c').forEach(c=>{const nom=c.lastChild.textContent;c.lastChild.remove();c.setAttribute('aria-label',nom);c.title=nom;rang.append(c)});n.append(rang)})();
+</script>
 </body>
 </html>
