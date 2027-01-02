@@ -583,7 +583,13 @@ addEventListener('load',()=>{const m=document.getElementById('metier'),x=documen
 x.innerHTML='<p class="k">Toutes expériences confondues</p><ul>'+[[800,'+','étudiants encadrés'],[300,'+','projets web supervisés'],[95,'\u202f%','de réussite aux soutenances'],[40,'+','supports et exercices créés']].map(a=>'<li><b data-n="'+a[0]+'" data-s="'+a[1]+'">'+a[0]+a[1]+'</b><span>'+a[2]+'</span></li>').join('')+'</ul>';
 m.before(x);
 const larg=()=>{const c=getComputedStyle(m);x.style.width=(m.getBoundingClientRect().width-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight))+'px'};larg();addEventListener('resize',larg);
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();x.querySelectorAll('b').forEach(b=>{const n=+b.dataset.n,t0=performance.now(),f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1200));b.textContent=Math.round(n*(1-Math.pow(1-p,3)))+b.dataset.s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},{threshold:.4}).observe(x)});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();
+const L=[...x.querySelectorAll('b')],t0=performance.now(),R=L.map(b=>{const n=b.dataset.n;b.setAttribute('aria-label',n+b.dataset.s);
+b.innerHTML=[...n].map((c,k)=>'<span class="rl" aria-hidden="true"><i>'+Array.from({length:10*(k+1)+10},(_,d)=>'<em>'+d%10+'</em>').join('')+'</i></span>').join('')+b.dataset.s;
+return [...b.querySelectorAll('i')].map((r,k)=>[r,10*(k+1)+ +n[k]])});
+const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1600));R.forEach(l=>l.forEach(([r,v],k)=>{const q=Math.min(1,p*(1.25-k*.08));r.style.transform='translateY(-'+v*1.1*(1-Math.pow(1-q,3))+'em)'}));
+if(p<1)requestAnimationFrame(f);else L.forEach(b=>{b.textContent=b.dataset.n+b.dataset.s;b.removeAttribute('aria-label')})};requestAnimationFrame(f)},{threshold:.4}).observe(x)});
 </script>
+<style>#stats li b span.rl{display:inline-block;height:1.1em;overflow:hidden;vertical-align:top;font:inherit}.rl i{display:block;font-style:normal}.rl em{display:block;height:1.1em;line-height:1.1em;font-style:normal}</style>
 </body>
 </html>
