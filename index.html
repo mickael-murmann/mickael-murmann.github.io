@@ -676,7 +676,7 @@ const fl=d=>'<button type="button" aria-label="'+(d?'Acte suivant':'Acte précé
 x.innerHTML='<div class="jeu">'+[...s.querySelectorAll('.etape')].map((e,i)=>'<article><b>'+(i+1)+'</b>'+e.innerHTML+'</article>').join('')+'</div><div class="nav">'+fl(0)+fl(1)+'<span aria-live="polite"></span></div>';
 s.before(x);
 const A=[...x.querySelectorAll('article')],N=A.length,c=x.querySelector('.nav span'),J=x.querySelector('.jeu'),calme=matchMedia('(prefers-reduced-motion:reduce)');let cur=0,occ=false;
-const maj=()=>{c.textContent=(cur+1)+' / '+N;A.forEach((a,i)=>{const p=(i-cur+N)%N;a.style.zIndex=N-p;a.style.transform='translate('+p*7+'px,'+p*9+'px) rotate('+p*.4+'deg)';a.classList.toggle('dessus',!p);a.inert=p>0})};
+const maj=()=>{c.textContent=(cur+1)+' / '+N;A.forEach((a,i)=>{const p=(i-cur+N)%N;a.style.zIndex=N-p;const q=Math.min(p,2);a.style.transform='translate('+q*5+'px,'+q*6+'px) rotate('+q*.3+'deg)';a.classList.toggle('dessus',!p);a.inert=p>0})};
 const va=d=>{if(occ)return;if(calme.matches){cur=(cur+d+N)%N;return maj()}occ=true;
 if(d>0){const a=A[cur];cur=(cur+1)%N;maj();a.classList.add('part','dessus');a.style.zIndex=N+1;setTimeout(()=>{a.classList.remove('part');maj();occ=false},330)}
 else{const v=A[cur];cur=(cur+N-1)%N;const a=A[cur];a.style.transition='none';a.classList.add('part');maj();v.classList.add('dessus');a.offsetWidth;a.style.transition='';a.classList.remove('part');setTimeout(()=>{maj();occ=false},350)}};
@@ -736,5 +736,11 @@ L.forEach((b,k)=>b.onclick=()=>{if(k!=cur)va(k,1)});g.onclick=()=>va(cur-1,1);d.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){x.classList.add('cache');new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();x.classList.add('vu');x.classList.remove('cache');setTimeout(()=>x.classList.remove('vu'),900)},{rootMargin:'0px 0px -10% 0px'}).observe(x)}})();
 </script>
 <style>#mq article{display:grid;overflow:hidden}#mq article>div{grid-area:1/1;min-width:0}#mq li i{transition:background-color .45s ease,color .45s ease,border-color .45s ease}</style>
+<style>@media screen and (max-width:960px){
+#an .jeu{padding:0 10px 16px 0}
+#an article{position:relative;padding:22px 20px}
+#an article b{position:absolute;right:16px;top:10px;margin:0;font-size:4.4rem;opacity:.16}
+#an article h3{display:flex;align-items:flex-end;min-height:3rem;padding-right:52px}
+#an article p{font-size:.95rem;line-height:1.52}}</style>
 </body>
 </html>
