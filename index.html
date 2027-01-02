@@ -565,5 +565,25 @@ v.addEventListener('click',e=>{e.stopPropagation();on(true)});
 document.addEventListener('click',()=>on(false));document.addEventListener('keydown',e=>e.key=='Escape'&&on(false))});
 </script>
 <style>#edition span:last-child{color:var(--a-t)}</style>
+<style>
+#stats{box-sizing:border-box;margin:0 auto;padding:44px 0 20px;text-align:left;color:var(--encre)}
+#stats .k{margin:0 0 22px;font:800 .72rem Unbounded,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--a-t)}
+#stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+#stats li{border-top:2px solid var(--encre);padding-top:14px}
+#stats li:first-child{grid-column:1/-1;border:0;padding:0 0 24px}
+#stats b{display:block;margin-bottom:6px;font:800 1.55rem/1.1 Unbounded,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+#stats li:first-child b{font-size:clamp(3.5rem,19vw,5.2rem);color:var(--a-t)}
+#stats span{display:block;font:600 .92rem/1.35 Figtree,sans-serif}
+#stats li:first-child span{font-size:1.25rem}
+@media(max-width:359px){#stats ul{gap:0 8px}#stats b{font-size:1.3rem}#stats span{font-size:.82rem}}
+@media(min-width:900px){#stats ul{grid-template-columns:1.6fr 1fr 1fr 1fr;gap:0 24px;align-items:end}#stats li:first-child{grid-column:auto;padding:0}}
+</style>
+<script>
+addEventListener('load',()=>{const m=document.getElementById('metier'),x=document.createElement('div');x.id='stats';
+x.innerHTML='<p class="k">Toutes expériences confondues</p><ul>'+[[800,'+','étudiants encadrés'],[300,'+','projets web supervisés'],[95,'\u202f%','de réussite aux soutenances'],[40,'+','supports et exercices créés']].map(a=>'<li><b data-n="'+a[0]+'" data-s="'+a[1]+'">'+a[0]+a[1]+'</b><span>'+a[2]+'</span></li>').join('')+'</ul>';
+m.before(x);
+const larg=()=>{const c=getComputedStyle(m);x.style.width=(m.getBoundingClientRect().width-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight))+'px'};larg();addEventListener('resize',larg);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();x.querySelectorAll('b').forEach(b=>{const n=+b.dataset.n,t0=performance.now(),f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1200));b.textContent=Math.round(n*(1-Math.pow(1-p,3)))+b.dataset.s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},{threshold:.4}).observe(x)});
+</script>
 </body>
 </html>
