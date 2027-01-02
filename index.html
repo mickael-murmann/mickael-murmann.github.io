@@ -654,7 +654,7 @@ x.innerHTML=[...t.children].map(a=>'<li><b>'+a.querySelector('.gros').textConten
 #annee .annee{display:none!important}
 #an{--gris:#e6e3dc;margin-top:28px;max-width:640px;min-width:0;text-align:left;color:var(--encre)}
 :root[data-theme=dark] #an{--gris:#2e2e2c}
-#an .jeu{display:grid;padding:0 30px 46px 0;cursor:pointer;touch-action:pan-y}
+#an .jeu{isolation:isolate;display:grid;padding:0 30px 46px 0;cursor:pointer;touch-action:pan-y}
 #an article{grid-area:1/1;box-sizing:border-box;min-width:0;background:var(--gris);border:2px solid var(--encre);border-radius:24px;padding:24px 22px 28px;transform-origin:bottom left;transition:transform .35s ease,opacity .25s,background-color .3s;user-select:none;-webkit-user-select:none}
 #an article.dessus{background:var(--accent);color:#141414;border-color:#141414}
 #an article:not(.dessus)>*{visibility:hidden}
