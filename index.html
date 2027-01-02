@@ -469,5 +469,9 @@ b.onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:redu
 const e=document.createElement('p');e.id='edition';e.innerHTML='<span>Portfolio</span><i aria-hidden="true"></i><span>Édition '+new Date().getFullYear()+'</span>';e.style.margin='0';o.insertBefore(e,o.firstChild);
 const place=()=>{e.style.left=h.offsetLeft+'px';e.style.width=h.offsetWidth+'px';e.style.top=(h.offsetTop-44)+'px'};place();addEventListener('resize',place);addEventListener('load',place);if(document.fonts)document.fonts.ready.then(place)})();
 </script>
+<style>.sep{position:absolute;left:0;top:38px;width:56px;height:5px;border-radius:9px;background:var(--accent);pointer-events:none}@media print{.sep{display:none}}</style>
+<script>
+document.querySelectorAll('main section, section#contact').forEach(s=>{if(getComputedStyle(s).position=='static')s.style.position='relative';s.insertAdjacentHTML('afterbegin','<span class="sep" aria-hidden="true"></span>')});
+</script>
 </body>
 </html>
