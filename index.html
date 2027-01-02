@@ -725,9 +725,16 @@ const fl=d=>'<button type="button" aria-label="'+(d?'Acte suivant':'Acte précé
 x.innerHTML='<div class="g"><article aria-live="polite"></article><ol>'+src.map((e,i)=>'<li><button type="button"><i>'+(i+1)+'</i><span>'+e.t+'</span></button></li>').join('')+'</ol></div><div class="nav">'+fl(0)+fl(1)+'<span></span></div>';
 an.after(x);
 const a=x.querySelector('article'),L=[...x.querySelectorAll('li button')],c=x.querySelector('.nav span'),[g,d]=x.querySelectorAll('.nav button');let cur=0;
-const va=(i,anime)=>{cur=(i+N)%N;a.innerHTML='<b>'+(cur+1)+'</b><h3>'+src[cur].t+'</h3><p>'+src[cur].p+'</p>';c.textContent=(cur+1)+' / '+N;L.forEach((b,k)=>b.setAttribute('aria-current',k==cur));if(anime){a.classList.remove('entre');a.offsetWidth;a.classList.add('entre')}};
+const va=(i,anime)=>{cur=(i+N)%N;c.textContent=(cur+1)+' / '+N;L.forEach((b,k)=>b.setAttribute('aria-current',k==cur));
+a.querySelectorAll('.sort').forEach(e=>e.remove());
+const av=a.querySelector('.in'),n=document.createElement('div');n.className='in';n.innerHTML='<b>'+(cur+1)+'</b><h3>'+src[cur].t+'</h3><p>'+src[cur].p+'</p>';
+if(!anime||!av||matchMedia('(prefers-reduced-motion:reduce)').matches){a.replaceChildren(n);return}
+av.className='sort';av.setAttribute('aria-hidden','true');a.append(n);
+av.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).onfinish=()=>av.remove();
+[...n.children].forEach((e,k)=>e.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:550,delay:180+k*110,easing:'cubic-bezier(.22,.8,.2,1)',fill:'backwards'}))};
 L.forEach((b,k)=>b.onclick=()=>{if(k!=cur)va(k,1)});g.onclick=()=>va(cur-1,1);d.onclick=()=>va(cur+1,1);va(0);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){x.classList.add('cache');new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();x.classList.add('vu');x.classList.remove('cache');setTimeout(()=>x.classList.remove('vu'),900)},{rootMargin:'0px 0px -10% 0px'}).observe(x)}})();
 </script>
+<style>#mq article{display:grid;overflow:hidden}#mq article>div{grid-area:1/1;min-width:0}#mq li i{transition:background-color .45s ease,color .45s ease,border-color .45s ease}</style>
 </body>
 </html>
