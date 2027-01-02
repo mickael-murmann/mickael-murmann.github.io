@@ -683,5 +683,13 @@ else{const v=A[cur];cur=(cur+N-1)%N;const a=A[cur];a.style.transition='none';a.c
 const [g,d]=x.querySelectorAll('.nav button');g.onclick=()=>va(-1);d.onclick=()=>va(1);
 let x0=null,y0=0;J.onpointerdown=e=>{x0=e.clientX;y0=e.clientY};J.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx))return;va(dx>40?-1:1)};J.onpointercancel=()=>x0=null;maj()})();
 </script>
+<script>
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;
+const io=new IntersectionObserver(L=>{let n=0;L.filter(x=>x.isIntersecting).forEach(x=>{const e=x.target,d=n++*90;io.unobserve(e);e.style.transitionDelay=d+'ms';e.classList.add('vu');e.classList.remove('cache');setTimeout(()=>{e.classList.remove('vu','droite');e.style.transitionDelay=''},900+d)})},{rootMargin:'0px 0px -10% 0px'});
+const pose=(e,droite)=>{e.classList.add('cache');if(droite)e.classList.add('droite');io.observe(e)};
+document.querySelectorAll('#stats li').forEach((e,i)=>pose(e,i%2));
+document.querySelectorAll('#stats>:not(ul):not(ol),#tr>li,#mi,#an').forEach(e=>{if(e.querySelector('li')&&e.closest('#stats'))return;const p=e.previousElementSibling;pose(e,e.matches('#tr>li')?[...e.parentNode.children].indexOf(e)%2:!!p&&!p.matches('.droite'))})})();
+</script>
+<style>#contact>.sep{height:5px!important;min-height:0!important;padding:0!important}@media(max-width:360px){#contact .bouton{white-space:nowrap;padding-inline:18px!important;font-size:.72rem!important}}</style>
 </body>
 </html>
