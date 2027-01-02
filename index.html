@@ -543,5 +543,6 @@ document.querySelectorAll('#jeux li.bloc').forEach(li=>{const n=li.querySelector
 const a=document.createElement('a');a.className='va';a.href='https://micka-games.github.io/'+liens[n]+'/';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Ouvrir '+n+' (nouvel onglet)');
 a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';['click','keydown'].forEach(t=>a.addEventListener(t,e=>e.stopPropagation()));li.append(a)})})();
 </script>
+<style>#jeux li .va,:root[data-theme=dark] #jeux li .va{box-shadow:none}</style>
 </body>
 </html>
